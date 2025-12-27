@@ -5,13 +5,13 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
-        // Buradaki "MainPage = ..." satırını sildik, çünkü aşağıda yapacağız.
+        // MainPage satırını kaldırdık, çünkü CreateWindow ile sayfa açacağız
     }
 
-    // Tek yetkili burası olacak:
+    // Uygulamanın açılacağı pencereyi belirleyen tek yer
     protected override Window CreateWindow(IActivationState activationState)
     {
-        // Uygulama açılırken "Sayfalar" klasöründeki "GirisSayfasi"nı pencere olarak aç diyoruz.
+        // Uygulama açılınca "GirisSayfasi" penceresi olarak açılır
         return new Window(new Sayfalar.GirisSayfasi());
     }
 }
