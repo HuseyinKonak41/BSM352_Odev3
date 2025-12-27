@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Ayarlar sayfası -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.AyarlarSayfasi"
+             Title="Ayarlar"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+
+    <!-- Sayfa içeriğini dikey yerleştirir -->
+    <VerticalStackLayout Spacing="20" Padding="20">
+
+        <!-- Sayfa başlığı -->
+        <Label Text="Uygulama Ayarları" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               TextColor="{AppThemeBinding Light=Black, Dark=White}"
+               HorizontalOptions="Center" />
+
+        <!-- Ayırıcı çizgi -->
+        <BoxView HeightRequest="1" Color="Gray" />
+
+        <!-- Tema ayarı kartı -->
+        <Frame Padding="15" CornerRadius="10" HasShadow="True" 
+               BorderColor="Gray"
+               BackgroundColor="{AppThemeBinding Light=White, Dark=#1F1F1F}">
+
+            <!-- Metin ve switch yan yana -->
+            <Grid ColumnDefinitions="*, Auto">
+
+                <!-- Tema açıklaması -->
+                <Label Grid.Column="0" 
+                       Text="Koyu Tema (Dark Mode)" 
+                       VerticalOptions="Center" 
+                       FontSize="18"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+                <!-- Tema aç/kapa anahtarı -->
+                <Switch Grid.Column="1" 
+                        x:Name="swTema"
+                        Toggled="Switch_Toggled" 
+                        OnColor="#6200EE"
+                        ThumbColor="White"/>
+            </Grid>
+        </Frame>
+
+        <!-- Bilgilendirme yazısı -->
+        <Label Text="Temayı değiştirmek için anahtarı kullanın." 
+               TextColor="Gray" 
+               FontSize="12" 
+               HorizontalOptions="Center"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Görev ekleme / düzenleme sayfası -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.YapilacaklarDetaySayfasi"
+             Title="Görev Detayı"
+             BackgroundColor="White">
+
+    <!-- Sayfa içeriği -->
+    <VerticalStackLayout Spacing="15" Padding="20">
+
+        <!-- Görev başlığı -->
+        <Label Text="Görev Başlığı:" TextColor="Gray"/>
+        <Entry x:Name="txtBaslik"
+               Placeholder="Yapılacak ekleme..."
+               TextColor="Black"/>
+
+        <!-- Görev detayı -->
+        <Label Text="Detay:" TextColor="Gray"/>
+        <Editor x:Name="txtDetay"
+                Placeholder="Detay sayfası..."
+                HeightRequest="100"
+                TextColor="Black"/>
+
+        <!-- Tarih seçimi -->
+        <Label Text="Tarih:" TextColor="Gray"/>
+        <DatePicker x:Name="dpTarih"
+                    Format="dd.MM.yyyy"
+                    TextColor="Black"/>
+
+        <!-- Saat seçimi -->
+        <Label Text="Saat:" TextColor="Gray"/>
+        <TimePicker x:Name="tpSaat"
+                    Format="HH:mm"
+                    TextColor="Black"/>
+
+        <!-- Kaydet / İptal butonları -->
+        <HorizontalStackLayout Spacing="20"
+                               HorizontalOptions="Center"
+                               Margin="0,20,0,0">
+
+            <Button Text="TAMAM"
+                    BackgroundColor="#6200EE"
+                    TextColor="White"
+                    Clicked="Kaydet_Clicked"
+                    WidthRequest="100"/>
+
+            <Button Text="İPTAL"
+                    BackgroundColor="#6200EE"
+                    TextColor="White"
+                    Clicked="Iptal_Clicked"
+                    WidthRequest="100"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

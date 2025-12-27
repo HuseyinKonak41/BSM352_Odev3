@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- Ana sayfa -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.AnaSayfa"
+             Title="Ana Sayfa"
+             BackgroundColor="{AppThemeBinding Light=#F5F9FF, Dark=Black}">
+
+    <!-- Kaydırılabilir alan -->
+    <ScrollView>
+        <!-- Dikey yerleşim -->
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+            <!-- Sayfa başlığı -->
+            <Label Text="ÖDEV-3"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#1565C0, Dark=White}"
+                   HorizontalOptions="Center" />
+
+            <!-- Profil fotoğrafı -->
+            <Border Stroke="{AppThemeBinding Light=#1976D2, Dark=White}"
+                    StrokeThickness="2"
+                    HeightRequest="200"
+                    WidthRequest="200"
+                    HorizontalOptions="Center">
+
+                <!-- Yuvarlak çerçeve -->
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="100"/>
+                </Border.StrokeShape>
+
+                <!-- Resim -->
+                <Image Source="benim_resmim.jpg"
+                       Aspect="AspectFill"
+                       HeightRequest="200"
+                       WidthRequest="200"/>
+            </Border>
+
+            <!-- Bilgi kartı -->
+            <Border Stroke="Transparent"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#212121}"
+                    Padding="20"
+                    Margin="10,0"
+                    HorizontalOptions="Fill">
+
+                <!-- Yuvarlatılmış köşe -->
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <!-- Gölge efekti -->
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,5" Radius="10" Opacity="0.1"/>
+                </Border.Shadow>
+
+                <!-- Bilgi alanı -->
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- Ad Soyad -->
+                    <Label Text="Hüseyin Konak" 
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#0D47A1, Dark=White}"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Öğrenci numarası -->
+                    <Label Text="22010310051"
+                           FontSize="22"
+                           TextColor="{AppThemeBinding Light=#546E7A, Dark=LightGray}"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Ayırıcı -->
+                    <BoxView HeightRequest="1" Color="LightGray" Margin="20,5"/>
+
+                    <!-- Üniversite -->
+                    <Label Text="Bartın Üniversitesi"
+                           FontSize="18"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Bölüm -->
+                    <Label Text="Bilgisayar Mühendisliği Bölümü"
+                           FontSize="16"
+                           TextColor="{AppThemeBinding Light=Gray, Dark=Silver}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

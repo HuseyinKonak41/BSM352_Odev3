@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- Kurlar sayfası -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.KurlarSayfasi"
+             Title="Güncel Kurlar"
+             BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=Black}">
+
+    <!-- Üst menü yenile butonu -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Yenile"
+                     Order="Primary"
+                     Clicked="Yenile_Clicked"
+                     IconImageSource="money_icon.png"/>
+    </ContentPage.ToolbarItems>
+
+    <!-- Ana tablo yapısı -->
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Tablo başlıkları -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="2*,1.5*,1.5*,1*,1*"
+              Padding="10"
+              BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#121212}">
+
+            <Label Text="Tür" FontAttributes="Bold" TextColor="#E65100"/>
+            <Label Grid.Column="1" Text="Alış" FontAttributes="Bold" TextColor="#E65100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Column="2" Text="Satış" FontAttributes="Bold" TextColor="#E65100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Column="3" Text="Fark" FontAttributes="Bold" TextColor="#E65100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Column="4" Text="Yön" FontAttributes="Bold" TextColor="#E65100" HorizontalTextAlignment="Center"/>
+        </Grid>
+
+        <!-- Kur listesi -->
+        <CollectionView x:Name="lstKurlar"
+                        Grid.Row="1"
+                        SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,5">
+
+                        <!-- Satır kartı -->
+                        <Border StrokeThickness="0"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark=#212121}"
+                                Padding="10"
+                                Margin="5,2">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5"/>
+                            </Border.StrokeShape>
+
+                            <!-- Satır içeriği -->
+                            <Grid ColumnDefinitions="2*,1.5*,1.5*,1*,1*">
+
+                                <Label Grid.Column="0"
+                                       Text="{Binding Tur}"
+                                       TextColor="#E65100"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding Alis}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="2"
+                                       Text="{Binding Satis}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="3"
+                                       Text="{Binding Fark}"
+                                       TextColor="Gray"
+                                       FontSize="12"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="4"
+                                       Text="{Binding Yon}"
+                                       TextColor="{Binding Renk}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Yükleniyor göstergesi -->
+        <ActivityIndicator x:Name="yukleniyorGostergesi"
+                           Grid.RowSpan="2"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="#1565C0"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           HeightRequest="50"
+                           WidthRequest="50"/>
+    </Grid>
+
+</ContentPage>

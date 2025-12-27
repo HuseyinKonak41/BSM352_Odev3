@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- Giriş Sayfası -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.GirisSayfasi"
+             Title="Giriş Yap"
+             NavigationPage.HasNavigationBar="False">
+
+    <!-- Sayfa arka planı için degrade (gradient) renk geçişi -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E3F2FD" Offset="0.0" />
+            <GradientStop Color="#BBDEFB" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Küçük ekranlarda kaydırma yapılabilmesi için ScrollView -->
+    <ScrollView>
+        <Grid>
+
+            <!-- Beyaz kart görünümü (login kutusu) -->
+            <Border Stroke="Transparent"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="30"
+                    Margin="20,60,20,20"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="350">
+
+                <!-- Kartın köşelerini yuvarlatır -->
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <!-- Kart için gölge efekti -->
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.1" />
+                </Border.Shadow>
+
+                <!-- Tüm içerikleri dikey olarak alt alta dizer -->
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Ana başlık -->
+                    <Label x:Name="lblBaslik"
+                           Text="Hoş Geldiniz"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#1565C0"
+                           HorizontalOptions="Center" />
+
+                    <!-- Alt başlık -->
+                    <Label Text="BSM352 Ödev Uygulaması"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,20" />
+
+                    <!-- Kayıt modunda görünen Ad Soyad alanı (başta gizli) -->
+                    <Border x:Name="borderAdSoyad"
+                            IsVisible="False"
+                            Stroke="#1976D2"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="50"
+                            Padding="10,0">
+                        <Entry x:Name="txtAdSoyad"
+                               Placeholder="Ad ve Soyad"
+                               TextColor="#1565C0"
+                               PlaceholderColor="Gray"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- E-posta giriş alanı -->
+                    <Border Stroke="#1976D2"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="50"
+                            Padding="10,0">
+                        <Entry x:Name="txtEmail"
+                               Placeholder="E-Posta Adresi"
+                               Keyboard="Email"
+                               TextColor="#1565C0"
+                               PlaceholderColor="Gray"
+                               BackgroundColor="Transparent" 
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Şifre giriş alanı -->
+                    <Border Stroke="#1976D2"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="50"
+                            Padding="10,0">
+                        <Entry x:Name="txtSifre"
+                               Placeholder="Şifre"
+                               IsPassword="True"
+                               TextColor="#1565C0"
+                               PlaceholderColor="Gray"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Giriş yap / kayıt ol işlemini başlatan ana buton -->
+                    <Button x:Name="btnIslem"
+                            Text="OTURUM AÇ"
+                            Clicked="IslemButonuTiklandi"
+                            BackgroundColor="#1976D2"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            Margin="0,10,0,0">
+
+                        <!-- Buton gölgesi -->
+                        <Button.Shadow>
+                            <Shadow Brush="#1976D2" Offset="0,5" Radius="10" Opacity="0.4"/>
+                        </Button.Shadow>
+                    </Button>
+
+                    <!-- Ayırıcı çizgi -->
+                    <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+                    <!-- Kullanıcıya yönlendirici soru -->
+                    <Label x:Name="lblSoru" 
+                           Text="Hesabın yok mu?" 
+                           HorizontalOptions="Center"
+                           TextColor="Gray"
+                           FontSize="12"/>
+
+                    <!-- Giriş / kayıt modunu değiştiren buton -->
+                    <Button x:Name="btnDegistir"
+                            Text="HEMEN KAYIT OL"
+                            Clicked="ModDegistirTiklandi"
+                            BackgroundColor="Transparent"
+                            TextColor="#1976D2"
+                            BorderColor="#1976D2"
+                            BorderWidth="1"
+                            CornerRadius="25"
+                            HeightRequest="45"/>
+
+                    <!-- Hata veya bilgilendirme mesajı -->
+                    <Label x:Name="lblDurum"
+                           TextColor="#D32F2F"
+                           FontSize="12"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

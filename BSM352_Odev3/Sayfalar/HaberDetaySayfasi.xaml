@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.HaberDetaySayfasi"
+             Title="Haber Detayı"
+             BackgroundColor="White">
+
+    <!-- Üst menüde paylaş butonu -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Paylaş"
+                     Order="Primary"
+                     Clicked="ShareClicked"
+                     IconImageSource="share.png"/>
+    </ContentPage.ToolbarItems>
+
+    <!-- Sayfa kaydırılabilir -->
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <!-- Haber başlığı -->
+            <Label x:Name="lblBaslik"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <!-- Haber tarihi -->
+            <Label x:Name="lblTarih"
+                   FontSize="14"
+                   TextColor="Gray" />
+
+            <!-- Haber görseli -->
+            <Image x:Name="imgHaber"
+                   HeightRequest="250"
+                   Aspect="AspectFill"
+                   BackgroundColor="LightGray"/>
+
+            <!-- Haber içeriği (HTML destekli) -->
+            <Label x:Name="lblIcerik"
+                   FontSize="16"
+                   TextColor="#333333"
+                   TextType="Html" />
+
+            <!-- Alt kısımdaki paylaş butonu -->
+            <Button Text="Haberi Paylaş"
+                    BackgroundColor="#E63946"
+                    TextColor="White"
+                    Clicked="ShareClicked"
+                    Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

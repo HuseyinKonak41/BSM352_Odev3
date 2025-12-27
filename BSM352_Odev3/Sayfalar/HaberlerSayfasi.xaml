@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Haberler sayfası -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.HaberlerSayfasi"
+             Title="Haberler"
+             BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=Black}">
+
+    <!-- Sayfa yerleşimi -->
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <!-- Kategori butonları için yatay kaydırma -->
+        <ScrollView Grid.Row="0" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="10">
+            <HorizontalStackLayout Spacing="10" x:Name="stkKategoriler">
+                <!-- Kategoriler kod tarafında eklenir -->
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Yükleniyor göstergesi -->
+        <ActivityIndicator x:Name="yukleniyor" 
+                           Grid.Row="2" 
+                           IsRunning="False" 
+                           IsVisible="False" 
+                           Color="#E63946"
+                           VerticalOptions="Center" 
+                           HorizontalOptions="Center"/>
+
+        <!-- Haber listesi -->
+        <CollectionView x:Name="lstHaberler" 
+                        Grid.Row="2" 
+                        SelectionMode="None">
+
+            <!-- Dikey liste düzeni -->
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <!-- Her bir haber kartı -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="0" CornerRadius="10" Margin="10,0" HasShadow="True" BorderColor="Transparent"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#333333}">
+
+                        <!-- Habere tıklama olayı -->
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="HaberTiklandi" NumberOfTapsRequired="1"/>
+                        </Frame.GestureRecognizers>
+
+                        <!-- Haber içeriği -->
+                        <Grid RowDefinitions="200, Auto, Auto">
+
+                            <!-- Haber görseli -->
+                            <Image Grid.Row="0" Source="{Binding thumbnail}" Aspect="AspectFill" HeightRequest="200" 
+                                   BackgroundColor="{AppThemeBinding Light=#DDDDDD, Dark=#555555}"/>
+
+                            <!-- Kaynak etiketi -->
+                            <Label Grid.Row="0" Text="TRT HABER" BackgroundColor="#E63946" TextColor="White" 
+                                   HorizontalOptions="Start" VerticalOptions="Start" Margin="10" Padding="5,2"/>
+
+                            <!-- Haber başlığı -->
+                            <Label Grid.Row="1" Text="{Binding title}" FontAttributes="Bold" FontSize="16" 
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                   Padding="10,10,10,0"/>
+
+                            <!-- Yayın tarihi -->
+                            <Label Grid.Row="2" Text="{Binding pubDate}" FontSize="12" 
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=#CCCCCC}" 
+                                   Padding="10,0,10,10"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

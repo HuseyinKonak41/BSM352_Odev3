@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev3.Sayfalar.HavaDurumuSayfasi"
+             Title="Hava Durumu"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+
+    <!-- Üst menü butonları -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Ekle" Order="Primary" Clicked="Ekle_Clicked"/>
+        <ToolbarItem Text="Yenile" Order="Primary" Clicked="Yenile_Clicked"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <!-- Şehirlerin listelendiği alan -->
+        <CollectionView x:Name="lstSehirler" SelectionMode="None">
+
+            <!-- Liste düzeni -->
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <!-- Her şehir için şablon -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10"
+                           Margin="10,5"
+                           CornerRadius="10"
+                           HasShadow="True"
+                           BorderColor="Gray"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#212121}">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <!-- Şehir adı ve sil butonu -->
+                            <Grid ColumnDefinitions="*, Auto" Padding="0,0,0,5">
+
+                                <Label Grid.Column="0"
+                                       Text="{Binding SehirAdi}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       VerticalOptions="Center"/>
+
+                                <Button Grid.Column="1"
+                                        Text="SİL"
+                                        TextColor="White"
+                                        BackgroundColor="#E63946"
+                                        HeightRequest="40"
+                                        WidthRequest="60"
+                                        Padding="0"
+                                        FontSize="12"
+                                        CornerRadius="5"
+                                        Clicked="Sil_Clicked"
+                                        CommandParameter="{Binding SehirAdi}"/>
+                            </Grid>
+
+                            <!-- Hava durumu widget'ı -->
+                            <WebView Source="{Binding WidgetUrl}"
+                                     HeightRequest="180"
+                                     WidthRequest="350"
+                                     HorizontalOptions="Fill"
+/>
+
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
